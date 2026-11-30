@@ -31,3 +31,8 @@ objdump -T <file>
  - Бинарник сервера (например httpd);
  - Файлы динамических страниц (ASP, JSP, etc.);
  - **hsearch_r** - функция получает HTTP параметры из GET запроса. В IDA отображается как WebsGetVar.
+
+**Эмуляция устройства с прошивкой**:  
+```
+qemu-system-arm -M virt-2.9 - kernel arm-image -no-reboot -nographic -device virtio-net-pci -netdev iser,id=net1,hostfwd=tcp::8080-:80 -device virtio-net-pci,netdev=net1 -append "root=/dev/vda"
+```
